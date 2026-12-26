@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common Desires</title>
+<meta name="claude:search" content="Eine Checkliste für erwachsene Paare, auf einem gemeinsamen Handy oder auf zwei Geräten mit Austausch per Code: Vorlieben und Grenzen beim Sex. Beide bewerten verdeckt jede Aktivität für Geben und Bekommen. Die Übersicht zeigt Matches, Unterschiede und Grenzen. Korallenrot und Blau. Auch: Yes-No-Maybe-Liste, Likes and Limits.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--a:#ff7a66;--b:#2347c5;--mix:#4a1650;--bg:light-dark(#fff,#1b0d1f);--ink:light-dark(#2b0d2f,#fbeef6);--soft:light-dark(#f8e9f1,#321a38);--mut:light-dark(#6d4a70,#cdb0cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,9vw,50px)}h2{font-size:28px}h1:focus{outline:0}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 20px;font-weight:600;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+input[type=text]{width:100%;min-height:50px;padding:10px 14px;border:0;border-radius:14px;background:#fff;color:#2b0d2f}
+.main{background:var(--mix);color:#fff}.ghost{background:none;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+main>section{min-height:100%;padding:28px max(20px,calc(50vw - 320px)) 36px;display:flex;flex-direction:column;gap:22px}main{height:100%}
+[hidden]{display:none!important}
+.home{align-self:flex-start;padding-inline:0;min-height:44px;margin-bottom:-10px}.head .home{margin:-14px 0 14px;color:#fff}
+.fa{background:var(--a);color:#2b0d2f}.fb{background:var(--b);color:#fff}.fb .main{background:#fff;color:var(--b)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+#start{padding-top:0}
+.duo{margin-inline:calc(50% - 50vw);height:clamp(210px,36vh,320px);overflow:hidden;background:#ffd9e4}
+.duo svg{width:100%;height:100%;display:block}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.names label{font-weight:600;padding:14px;border-radius:20px}.names input{margin-top:6px}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cats button{background:var(--soft);padding:8px 16px}.cats button[aria-pressed=true]{background:var(--mix);color:#fff;box-shadow:0 0 0 1px #ffffff40}
+</style>
+<section id="start">
+<div class="duo"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><clipPath id="k"><circle cx="148" cy="130" r="98"/></clipPath></defs>
+<circle cx="148" cy="130" r="98" fill="#ff7a66"/><circle cx="252" cy="130" r="98" fill="#2347c5"/>
+<circle cx="252" cy="130" r="98" fill="#4a1650" clip-path="url(#k)"/>
+<path d="M200 165c-34-22-30-52-12-52 7 0 11 5 12 10 1-5 5-10 12-10 18 0 22 30-12 52z" fill="#ffd9e4"/>
+<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M84 116q8-9 16 0M116 116q8-9 16 0M96 140q12 13 24 0" stroke="#2b0d2f"/><path d="M268 116q8-9 16 0M300 116q8-9 16 0M280 140q12 13 24 0" stroke="#fff"/></g></svg></div>
+<div><h1 tabindex="-1">Common Desires</h1><p style="margin-top:10px">Eure Checkliste für Vorlieben und Grenzen beim Sex. Ihr bewertet nacheinander und verdeckt, danach seht ihr, was passt und was nicht.</p></div>
+<div><h2 style="font-size:22px">Wie wollt ihr ausfüllen?</h2><div class="cats" id="mode"><button id="m1" data-m="">Ein Handy, nacheinander</button><button id="m2" data-m="zwei">Zwei Geräte, mit Code</button></div></div>
+<div class="names" id="names"><label class="fa" for="na"><span id="la">Beginnt</span><input type="text" id="na" maxlength="20" placeholder="Name" autocomplete="off"></label><label class="fb" for="nb" id="lb">Danach<input type="text" id="nb" maxlength="20" placeholder="Name" autocomplete="off"></label></div>
+<div><h2 style="font-size:22px">Worum soll es gehen?</h2><div class="cats" id="cats"></div><button class="ghost" id="allc" style="margin-top:6px"></button></div>
+<button class="main" id="resume" hidden>Weitermachen</button><button class="main" id="go"></button><style>
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools button{background:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;font-size:15px;line-height:1.2}
+.tools svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ok{font-weight:600;min-height:1.5em}
+</style>
+<div class="tools"><button id="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Zwischenspeichern</button><button id="rs1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg>Alle Eingaben löschen</button></div>
+<p id="ok" role="status"></p>
+<div id="rs2" hidden><p>Alle Namen, Antworten und eigenen Ideen werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="tools" style="margin-top:10px"><button class="main" id="rs3" style="background:#8a1c1c;color:#fff">Ja, alles löschen</button><button id="rs4">Abbrechen</button></div></div>
+<p style="font-size:15px;color:var(--mut)"><span id="priv"></span> Vorlage: Likes &amp; Limits Checklist von @tyler.holley, ins Deutsche übersetzt.</p>
+</section>
+
+<style>
+.pass{justify-content:center;text-align:center;align-items:center}
+.pass svg{width:min(56vw,230px)}.pass p{max-width:30em}
+</style>
+<section id="pass" class="pass" hidden>
+<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M20 104h38m-14-16 16 16-16 16M142 104h38m-14-16 16 16-16 16" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="70" y="42" width="60" height="118" rx="13" fill="#4a1650"/><rect x="76" y="50" width="48" height="102" rx="7" fill="#ffd9e4"/><path d="M100 122c-26-17-23-40-9-40 5 0 8 4 9 8 1-4 4-8 9-8 14 0 17 23-9 40z" fill="#ff7a66"/></svg>
+<h1 tabindex="-1" id="pt"></h1><p id="pp"></p><button class="main" id="pgo"></button>
+</section>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.bar{height:8px;border-radius:9px;background:#0003;overflow:hidden;margin-top:-10px}.bar i{display:block;height:100%;background:currentColor}
+select{font:inherit;font-weight:600;width:100%;min-height:48px;border:0;border-radius:14px;padding:0 12px;background:#fff;color:#2b0d2f}
+.key{display:grid;gap:3px;font-size:15px}.key b{display:inline-block;width:2.4em}
+.row{background:#fff;color:#2b0d2f;border-radius:18px;padding:12px 14px 14px;margin-top:10px}
+.row h3{font-size:20px}.row .w{font-size:14px;margin-top:5px;color:#8a1c1c;font-weight:600}
+.ln{display:grid;grid-template-columns:78px repeat(5,minmax(0,1fr));gap:5px;align-items:center;margin-top:8px;font-size:14px}
+.ln button{min-height:44px;padding:0;border-radius:11px;background:#f3e3ec}
+.ln button[aria-pressed=true]{background:var(--mix);color:#fff}
+.ln button:focus-visible{outline-color:#2b0d2f}
+.hd{position:sticky;top:0;z-index:2;margin-inline:-20px;padding:8px 34px;font-size:13px;font-weight:600;text-align:center;background:inherit}
+.hd .ln{margin:0;font-size:13px;line-height:1.15;align-items:end}
+.fill{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-weight:600}
+</style>
+<section id="rate" hidden>
+<div class="top"><span id="who"></span><span id="cnt"></span></div><div class="bar"><i id="pb"></i></div>
+<div><h1 tabindex="-1" id="qt"></h1><p id="qn" style="margin-top:8px;font-weight:600"></p></div>
+<div class="key"><span><b>3</b>Oh yes! Will ich heute erleben</span><span><b>2</b>Gut! Schon probiert und genossen</span><span><b>1</b>Neugierig: noch nie, heute offen dafür</span><span><b>0</b>Nö nö! Heute eine klare Grenze</span><span><b>k.A.</b>Trifft auf mich nicht zu</span></div>
+<label for="jump" style="font-weight:600">Kategorie<select id="jump" style="margin-top:6px"></select></label>
+<div style="background:inherit"><div class="hd"><div class="ln"><span></span><span>Oh yes!</span><span>Gut!</span><span>Neug.</span><span>Nö nö!</span><span>k.A.</span></div></div><div id="rb"></div></div>
+<div class="fill"><span>Alle offenen hier auf:</span><button class="ghost" data-f="0">0 Nö nö!</button><button class="ghost" data-f="-1">k.A.</button></div>
+<div class="top"><button class="ghost" id="back">Zurück</button><button class="main" id="next">Weiter</button></div>
+</section>
+
+<style>
+#own form{display:flex;gap:10px}#own form button{flex:none}
+.del{background:none;text-decoration:underline;padding:6px 0;min-height:44px}
+</style>
+<section id="own" hidden>
+<div><h1 tabindex="-1">Fehlt noch etwas?</h1><p id="op" style="margin-top:12px"></p></div>
+<form id="of"><input type="text" id="oi" maxlength="90" aria-label="Eigene Idee" placeholder="Eigene Idee" autocomplete="off"><button class="main">Dazu</button></form>
+<div id="ol"></div>
+<div style="margin-top:auto;display:grid;gap:8px"><button class="main" id="odone">Fertig</button><button class="ghost" id="oback">Zurück zur Liste</button></div>
+</section>
+
+<style>
+#share textarea{font:15px/1.4 ui-monospace,monospace;width:100%;height:104px;border:0;border-radius:14px;padding:12px;background:#fff;color:#2b0d2f;resize:none;overflow-wrap:anywhere}
+#share h2{font-size:24px}#share>div{display:grid;gap:10px}
+</style>
+<section id="share" class="fa" hidden>
+<h1 tabindex="-1">Tauscht eure Codes</h1>
+<div><h2>Dein Code</h2><p id="s1"></p><textarea id="mine" readonly aria-label="Dein Code"></textarea><button class="main" id="cc">Code kopieren</button></div>
+<div><h2>Code vom anderen Gerät</h2><p>Die ganze Nachricht einfügen reicht.</p><textarea id="codein" aria-label="Code vom anderen Gerät" placeholder="Hier einfügen" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="serr" role="alert" style="font-weight:600"></p><button class="main" id="load">Auswertung zeigen</button></div>
+<button class="ghost" id="sback">Antworten ändern</button>
+</section>
+
+<style>
+#res{padding-top:0;gap:30px}
+.head{background:var(--mix);color:#fff;margin-inline:calc(50% - 50vw);padding:32px max(20px,calc(50vw - 320px))}
+.head b{font:700 clamp(76px,24vw,124px)/1 Gabarito,system-ui,sans-serif;display:block;margin-top:14px;color:#ffd9e4}
+.split{display:flex;gap:4px;margin-top:20px}.split div{border-radius:12px;padding:9px 7px;font-weight:600;font-size:14px;line-height:1.25;min-width:104px}
+.grp>p{color:var(--mut);margin:0 0 6px}.grp h3{font-size:17px;margin:20px 0 4px;color:var(--mut)}
+.it{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:8px}.it h4{font:600 18px/1.25 Gabarito,sans-serif;margin:0;overflow-wrap:anywhere}
+.it .w{font-size:14px;margin-top:6px;font-weight:600}
+.pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:14px;font-weight:600}.pr span{border-radius:10px;padding:4px 10px;overflow-wrap:anywhere}
+details summary{font:600 24px/1.2 Gabarito,sans-serif;cursor:pointer;min-height:48px;padding-top:10px}
+.act{display:grid;gap:10px}.act .main{box-shadow:0 0 0 1px #ffffff40}
+</style>
+<section id="res" hidden>
+<div class="head"><h1 tabindex="-1" id="rt"></h1><b id="rp"></b><p>davon passt bei euch beiden, gezählt über alles, wofür mindestens einer von euch offen ist</p><div class="split" id="sp"></div></div>
+<div id="rl" style="display:grid;gap:14px"></div>
+<div class="act"><button class="main" id="toshare">Codes austauschen</button><button class="main" id="copy">Ergebnis kopieren</button><button class="ghost" id="new">Neu starten</button>
+<div id="sure" hidden><p>Alle Antworten werden gelöscht.</p><button class="main" id="yes" style="margin-top:8px">Ja, löschen und neu starten</button></div></div>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),KEY='likes-limits-v2',
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),
+LV={3:'Oh yes!',2:'Gut!',1:'Neugierig',0:'Nö nö!','-1':'k.A.'},VAL=[3,2,1,0,-1],
+/* Sicherheitshinweise: Kürzel nach # hinter einem Punkt */
+W={luft:'Lebensgefahr, auch bei kurzer Dauer. Es gibt keine sichere Technik.',kopf:'Verletzungsgefahr für Ohren, Augen, Nacken und Gehirn.',box:'Verletzungsgefahr. Kopf, Hals, Bauch und Nieren aussparen.',blut:'Infektionsrisiko, z. B. HIV und Hepatitis.',kot:'Hohes Infektionsrisiko durch Darmkeime.',harn:'Hohe Verletzungs- und Infektionsgefahr für die Harnröhre.',seil:'Nie allein lassen, Schere griffbereit. Bei Taubheit sofort lösen.',knebel:'Gegenüber kann nicht sprechen: Handzeichen als Stopp vereinbaren.',wachs:'Nur Kerzen verwenden, die dafür gemacht sind.',wechsel:'Nach anal nie ohne neues Kondom oder Waschen vaginal.',safe:'Nur mit vorher vereinbartem Safeword.',alle:'Nur mit Zustimmung aller, die beteiligt sind oder zusehen.',foto:'Vorher klären, wer Bilder behält und wann sie gelöscht werden.',faust:'Verletzungsgefahr. Viel Gleitgel, langsam, bei Schmerz aufhören.'},
+CATS=[
+['mas','Massage','Kopfhaut|Ohren|Gesicht|Nacken|Schultern|Brustkorb|Oberer Rücken|Brüste|Brustwarzen|Bauch|Unterer Rücken|Penis|Damm|Prostata|Hoden|Vulva|Vagina|G-Punkt|Klitoris|Pobacken|Innenseiten der Oberschenkel|Oberschenkel|Waden|Füße'],
+['kis','Küssen','Lippen|Wangen|Ohren|Gesicht|Nacken und Hals|Schultern|Brustkorb|Brüste|Brustwarzen|Achseln|Bauch|Penis|Damm|Prostata|Hoden|Vulva|Klitoris|Anus|Pobacken|Oberschenkel|Füße'],
+['bei','Beißen','Kopfhaut|Ohren|Gesicht|Lippen|Nacken und Hals|Schultern|Brustkorb|Brüste|Brustwarzen|Bauch|Penis|Hoden|Vulva|Klitoris|Pobacken|Anus|Oberschenkel|Finger|Zehen|Waden'],
+['sau','Saugen und Lutschen','Ohren|Nacken und Hals|Lippen|Brüste|Brustwarzen|Finger|Klitoris|Vulva|Penis|Hoden|Anus|Zehen'],
+['gre','Greifen und Ziehen','Haare|Lippen und Wangen|Brüste|Brustwarzen|Penis|Hoden|Vulva|Pobacken|Zehen'],
+['kra','Kratzen','Gesicht|Rücken|Brüste|Brustwarzen|Bauch|Genitalien|Pobacken|Oberschenkel'],
+['kit','Kitzeln','Gesicht|Rücken|Brüste|Brustwarzen|Bauch|Genitalien|Pobacken|Oberschenkel'],
+['kne','Kneifen','Gesicht|Ohren|Nacken und Hals|Arme|Brüste|Brustwarzen|Klitoris|Penis|Hoden|Vulva|Pobacken|Oberschenkel|Waden|Bauch'],
+['spu','Spucken','Ins Gesicht|Auf Brustkorb oder Brüste|Auf den Bauch|Auf die Genitalien|Auf den Anus|Auf andere Stellen|In den Mund'],
+['spa','Spanking und Schlagen','Gesicht#kopf|Seite des Kopfes#kopf|Hinterkopf#kopf|Brustkorb|Brüste|Bauch|Genitalien|Pobacken|Beine|Andere Stellen'],
+['meh','Mehrere Partner','Dreier FFM (zwei Frauen, ein Mann)|Dreier MMF (zwei Männer, eine Frau)|Partnertausch|Vierer|Orgie mit mehr als 5 Personen|Gangbang#alle|Voyeurismus (zusehen)#alle|Exhibitionismus (sich zeigen)#alle'],
+['pen','Penetration','Energetisch über das Dritte Auge|Energetisch über das Herz|Energetisch über die Genitalien|Finger im Mund|Finger in der Vagina|Finger im Anus|Finger im Penis#harn|Finger an anderer Stelle|Penis im Mund|Penis in der Vagina|Penis im Anus|Penis an anderer Stelle|Zehen im Mund|Zehen in der Vagina|Zehen im Anus|Zehen an anderer Stelle|Dildo in der Vagina|Dildo im Anus#wechsel|Toy für doppelte Penetration|Buttplug ohne weitere Penetration|Anal-Toy und Penis in der Vagina|Anal-Toy und Finger in der Vagina|Toy in der Vagina und Penis im Anus|Zwei Penisse in der Vagina|Penis in Vagina und Anus#wechsel|Toy und Penis in der Vagina|Toy und Penis im Anus|Dreifache Penetration|Penis im Mund und Buttplug|Penis im Mund und Finger im Anus'],
+['toy','Toys und Zubehör','Vibrator|Klitoris-Saugtoy|Strap-on|Toy mit G-Punkt-Krümmung|Toy mit P-Punkt-Krümmung|Penisring|Masturbator (Fleshlight)|Prostata-Massagegerät|Essbare Kleidung|Essbares Gleitgel|Penispumpe|Flogger|Peitschen|Gerten|Ballknebel#knebel|Fesseln und Handschellen#seil|Augenbinde|Fellhandschuhe|Wartenbergrad|Heißes Wachs#wachs|Massageöl|Federn|Spanking-Bank|Andreaskreuz#seil|Dessous|Nippelklemmen'],
+['ene','Energiespiel','Tiefer Blickkontakt|Hände über dem Körper schweben lassen|Hände über den Genitalien schweben lassen|Gemeinsam atmen|Necken und Vorfreude|Sex-Meditation|Sinnliches Klangbad'],
+['sin','Sinnliches Spiel','Kuscheln|Löffelchen|Temperaturspiel (warm)|Temperaturspiel (kalt)|Sinnliches Spiel mit Essen|Musik|Baden und Waschen|Fotografieren#foto'],
+['psy','Psychologische Kinks','Dominant sein|Devot sein|Sexsklave oder Sexsklavin sein#safe|Jemanden sexuell versklaven#safe|Dirty Talk|Erniedrigung#safe|Strafen und Belohnungen#safe|Besitzverhältnis (Ownership)#safe|Pet Play|Orgasmuskontrolle und Orgasmusverbot|Spiel mit Geschlechterrollen (z. B. Crossdressing)|Rollenspiele|Erzwungene Lust und Orgasmen (als Spiel)#safe|Finanzielle Dominanz#safe|Verhör#safe|Objektifizierung#safe|Angezogen werden'],
+['sen','Sensorische Kinks','Shibari und Seilspiele#seil|Fesselung in anstrengender Haltung (Predicament)#seil|Genitalien abbinden#seil|Sex mit Fesselung#seil|Oralsex mit Fesselung#seil|Würgen#luft|An Möbel gefesselt#seil|Hand über Mund und Nase#luft|Faustschläge auf den Körper#box|Vaginales Fisting#faust|Anales Fisting#faust|Spiel mit Ejakulat|Spiel mit Urin|Spiel mit Blut#blut|Spiel mit Kot#kot']
+].map(c=>[c[0],c[1],c[2].split('|').map((t,i)=>{const[x,w]=t.split('#');return{id:c[0]+i,t:x,w:W[w]}})]),
+fresh=()=>({ver:2,v:'start',n:['',''],c:CATS.map(c=>c[0]),r:[{},{}],own:[],p:0,i:0,ph:0,mode:'',re:0});
+/* ph 0: A bewertet, 1: B bewertet, 2: A bewertet die eigenen Ideen von B. Schlüssel in r: id+'g' geben, id+'e' bekommen */
+let S=fresh();
+const nm=k=>S.n[k].trim()||['Person 1','Person 2'][k],
+ownSec=k=>['own'+k,'Eigene Ideen von '+nm(k),S.own.filter(o=>o.by===k)],
+all=()=>[...CATS.filter(c=>S.c.includes(c[0])),ownSec(0),ownSec(1)].filter(c=>c[2].length),
+secs=()=>all().filter(c=>S.ph===2?c[0]==='own1':c[0]!=='own1'&&(c[0]!=='own0'||S.p===1)),
+open=c=>c[2].reduce((n,x)=>n+(S.r[S.p][x.id+'g']===undefined)+(S.r[S.p][x.id+'e']===undefined),0),
+save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},
+line=(x,s)=>`<div class="ln" role="group" aria-label="${esc(x.t)}, ${s==='g'?'geben':'bekommen'}"><b>${s==='g'?'Geben':'Bekommen'}</b>${VAL.map(v=>`<button type="button" data-r="${x.id+s}" data-n="${v}" aria-label="${LV[v]}" aria-pressed="${S.r[S.p][x.id+s]===v}">${v<0?'k.A.':v}</button>`).join('')}</div>`,
+row=(x,del)=>`<div class="row"><h3>${esc(x.t)}</h3>${x.w?`<p class="w">${x.w}</p>`:''}${line(x,'g')}${line(x,'e')}${del?`<button type="button" class="del" data-d="${x.id}">Löschen</button>`:''}</div>`;
+
+function go(v){S.v=v;draw();scrollTo(0,0);document.querySelector('#'+v+' h1').focus({preventScroll:true})}
+function draw(){
+ for(const v of['start','pass','rate','own','share','res'])$(v).hidden=v!==S.v;
+ const f=S.p?'fb':'fa';$('rate').className=$('own').className=f;$('pass').className='pass '+f;
+ ({start:dStart,pass:dPass,rate:dRate,own:dOwn,share:dShare,res:dRes})[S.v]();save();
+}
+function dStart(){
+ $('na').value=S.n[0];$('nb').value=S.n[1];
+ $('cats').innerHTML=CATS.map(c=>`<button id="c-${c[0]}" data-c="${c[0]}" aria-pressed="${S.c.includes(c[0])}">${c[1]}</button>`).join('');
+ const z=S.mode==='zwei';$('m1').setAttribute('aria-pressed',!z);$('m2').setAttribute('aria-pressed',z);$('la').textContent=z?'Dein Name':'Beginnt';$('lb').hidden=z;$('names').style.gridTemplateColumns=z?'minmax(0,1fr)':'';
+ $('priv').textContent=z?'Deine Antworten bleiben in diesem Browser, bis du deinen Code selbst verschickst.':'Eure Antworten bleiben nur in diesem Browser gespeichert.';
+ $('allc').textContent=S.c.length===CATS.length?'Alle abwählen':'Alle auswählen';
+ $('go').textContent='Wir sind beide über 18, los geht’s';const pr=!!S.prev;$('resume').hidden=!pr;$('go').hidden=pr;$('rs2').hidden=true;$('ok').textContent='';
+}
+function dPass(){
+ $('pt').textContent=S.ph===2?`Noch einmal zurück zu ${nm(0)}`:`Gib das Handy an ${nm(1)}`;
+ $('pp').textContent=S.ph===2?`${nm(1)} hat eigene Ideen ergänzt. Bewerte sie kurz, dann kommt eure Auswertung.`:`Die Antworten von ${nm(0)} sind verdeckt und tauchen erst in der Auswertung auf.`;
+ $('pgo').textContent=`Ich bin ${nm(S.p)}`;
+}
+function count(){
+ const l=secs(),c=l[S.i],o=open(c);
+ $('qn').textContent=o?`${o} von ${c[2].length*2} Angaben offen`:'Alles ausgefüllt';
+ const t=l.reduce((n,x)=>n+x[2].length*2,0);$('pb').style.width=(t-l.reduce((n,x)=>n+open(x),0))/t*100+'%';
+ $('jump').innerHTML=l.map((x,i)=>`<option value="${i}"${i===S.i?' selected':''}>${esc(x[1])} (${open(x)?open(x)+' offen':'fertig'})</option>`).join('');
+}
+function dRate(){
+ const l=secs();S.i=Math.max(0,Math.min(S.i,l.length-1));const c=l[S.i];
+ $('who').textContent=nm(S.p)+' bewertet';$('cnt').textContent=`${S.i+1} von ${l.length}`;$('qt').textContent=c[1];
+ $('rb').innerHTML=c[2].map(x=>row(x)).join('');$('back').style.visibility=S.i?'visible':'hidden';count();
+}
+function dOwn(){
+ $('op').textContent=S.mode?'Ergänze, was in der Liste fehlt. Deine Ideen stecken mit in deinem Code und werden auf dem anderen Gerät auch bewertet.':`Ergänze, was in der Liste fehlt. ${nm(1-S.p)} bewertet deine Ideen danach auch und sieht, dass sie von dir sind.`;
+ $('ol').innerHTML=ownSec(S.p)[2].map(x=>row(x,1)).join('');
+ $('oback').hidden=!secs().length;
+}
+/* Verglichen wird immer Geben der einen mit Bekommen der anderen Person */
+const kind=(a,b)=>a===undefined||b===undefined?'leer':a<0||b<0?'na':!a&&!b?'nein':!a||!b?'diff':a===b?'m'+a:'mix',
+G=[['m3','Beide: Oh yes!'],['m2','Beide: Gut!'],['m1','Beide neugierig'],['mix','Beide offen, verschieden stark'],['diff','Unterschiede: für einen eine Grenze'],['nein','Passiert nicht: beide Nö nö!']];
+function result(){
+ const g={m3:[],m2:[],m1:[],mix:[],diff:[],nein:[],leer:[],na:[]};
+ for(const c of all())for(const x of c[2]){
+  const by={};
+  for(const k of[0,1]){const a=S.r[k][x.id+'g'],b=S.r[1-k][x.id+'e'],t=kind(a,b);(by[t]??=[]).push([k,a,b])}
+  for(const t in by)g[t].push({...x,c:c[1],d:by[t]})}
+ const n=t=>g[t].reduce((s,x)=>s+x.d.length,0),m=n('m3')+n('m2')+n('m1')+n('mix'),d=n('diff');
+ return{g,n,m,d,pc:m+d?Math.round(m/(m+d)*100):null}
+}
+function dRes(){
+ const{g,n,m,d,pc}=result(),
+ it=x=>`<div class="it"><h4>${esc(x.t)}</h4>${x.d.map(([k,a,b])=>`<div class="pr"><span class="${k?'fb':'fa'}">${esc(nm(k))} gibt: ${LV[a]}</span><span class="${k?'fa':'fb'}">${esc(nm(1-k))} bekommt: ${LV[b]}</span></div>`).join('')}${x.w?`<p class="w">${x.w}</p>`:''}</div>`,
+ body=a=>{let h='',c;for(const x of a){if(x.c!==c)h+=`<h3>${esc(c=x.c)}</h3>`;h+=it(x)}return h};
+ $('rt').textContent=`${nm(0)} und ${nm(1)}`;$('rp').textContent=pc===null?'–':pc+' %';
+ $('sp').innerHTML=[[m,m===1?'Match':'Matches','#ffd9e4','#4a1650'],[d,d===1?'Unterschied':'Unterschiede','#ff7a66','#2b0d2f'],[n('nein'),'Beide Nö nö!','#74427b','#fff']].filter(x=>x[0]).map(x=>`<div style="flex:${x[0]};background:${x[2]};color:${x[3]}">${x[0]}<br>${x[1]}</div>`).join('');
+ let first=true;
+ $('rl').innerHTML='<p>Alles hier ist ein Anfang fürs Gespräch, keine Zusage. Jedes Nein gilt, und jedes Ja lässt sich jederzeit zurücknehmen.</p>'
+ +G.map(([t,h])=>{if(!g[t].length)return'';const o=first||t==='diff';first=false;return`<details class="grp"${o?' open':''}><summary>${h} (${n(t)})</summary>${body(g[t])}</details>`}).join('')
+ +(n('leer')||n('na')?`<p style="color:var(--mut)">Nicht verglichen: ${n('leer')} unvollständig, ${n('na')} mit k.A.</p>`:'');
+ $('sure').hidden=true;$('toshare').hidden=!S.mode;$('toshare').textContent=S.re?'Neuen Code schicken':'Codes austauschen';$('copy').textContent='Ergebnis kopieren';
+}
+/* Code: je drei Angaben (6 Zustände) in ein Byte, dazu Name und eigene Ideen, als base64url */
+const KEYS=CATS.flatMap(c=>c[2].flatMap(x=>[[c[0],x.id+'g'],[c[0],x.id+'e']])),
+b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+un=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());
+function encode(){
+ const R=S.r[0],v=KEYS.map(([c,k])=>S.c.includes(c)&&R[k]!==undefined?R[k]+2:0),u=[];
+ for(let i=0;i<v.length;i+=3)u.push(v[i]*36+(v[i+1]||0)*6+(v[i+2]||0));
+ const x={};for(const o of S.own)for(const s of'ge')if(R[o.id+s]!==undefined)x[o.id+s]=R[o.id+s];
+ return'WZZ2.'+b64(new TextEncoder().encode(JSON.stringify([S.n[0].trim(),b64(u),S.own.filter(o=>o.by===0).map(o=>[o.id,o.t]),x])))+'.';
+}
+function decode(txt){
+ const m=txt.replace(/\s+/g,'').match(/WZZ2\.([\w-]+)\./);if(!m)return null;
+ try{
+  const[n,p,o,x]=JSON.parse(new TextDecoder().decode(un(m[1]))),u=un(p),r={};
+  if(u.length!==Math.ceil(KEYS.length/3))return null;
+  KEYS.forEach(([,k],i)=>{const v=Math.floor(u[i/3|0]/[36,6,1][i%3])%6;if(v)r[k]=v-2});
+  for(const k in x)if(/^o\d+[ge]$/.test(k)&&VAL.includes(x[k]))r[k]=x[k];
+  return{n:String(n).slice(0,20),r,own:o.filter(y=>/^o\d+$/.test(y[0])).slice(0,100).map(y=>({id:y[0],t:String(y[1]).slice(0,90),by:1}))};
+ }catch{return null}
+}
+function dShare(){
+ $('mine').value=encode();$('cc').textContent='Code kopieren';$('serr').textContent='';
+ const l=CATS.filter(c=>S.c.includes(c[0])).reduce((n,c)=>n+open(c),0);
+ $('s1').textContent=(S.re?'Du hast neue Ideen bewertet. Schick deinen Code noch einmal, damit beide dieselbe Auswertung sehen.':'Schick ihn als Nachricht an das andere Gerät. Wer den Code hat, kann deine Antworten auslesen.')+(l?` Noch offen: ${l} Angaben.`:'');
+}
+function begin(){S.i=0;secs().length?go('rate'):go('own')}
+function after(){if(S.mode)return go('share');if(S.ph===0){S.ph=1;S.p=1;go('pass')}else if(S.ph===1&&ownSec(1)[2].length){S.ph=2;S.p=0;go('pass')}else go('res')}
+function rate(e){
+ const b=e.target.closest('[data-r]');if(!b)return;const{r,n}=b.dataset,R=S.r[S.p];
+ if(R[r]===+n)delete R[r];else R[r]=+n;
+ for(const o of b.parentNode.querySelectorAll('button'))o.setAttribute('aria-pressed',R[r]===+o.dataset.n);
+ if(S.v==='rate')count();save();
+}
+$('na').oninput=e=>{S.n[0]=e.target.value;save()};$('nb').oninput=e=>{S.n[1]=e.target.value;save()};
+$('cats').onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.c=S.c.includes(c)?S.c.filter(x=>x!==c):[...S.c,c];draw();$('c-'+c).focus()};
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;S.mode=m;draw()};
+$('toshare').onclick=()=>go('share');
+$('sback').onclick=()=>{S.ph=0;S.p=0;begin()};
+$('mine').onfocus=e=>e.target.select();
+$('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('mine').value);$('cc').textContent='Kopiert'}catch{$('mine').focus();$('mine').select();$('cc').textContent='Bitte von Hand kopieren'}};
+$('load').onclick=()=>{
+ const t=$('codein').value,d=decode(t);
+ if(!d){$('serr').textContent=t.trim()?'Der Code ist unvollständig oder beschädigt. Lass ihn dir noch einmal schicken.':'Füge zuerst den Code vom anderen Gerät ein.';return}
+ if(t.replace(/\s+/g,'').includes($('mine').value)){$('serr').textContent='Das ist dein eigener Code. Du brauchst den vom anderen Gerät.';return}
+ S.n[1]=d.n;S.r[1]=d.r;S.own=[...S.own.filter(o=>o.by===0),...d.own];S.p=0;$('codein').value='';S.re=0;
+ if(d.own.some(o=>'ge'.split('').some(s=>S.r[0][o.id+s]===undefined))){S.ph=2;S.i=0;go('rate')}else go('res')};
+$('allc').onclick=()=>{S.c=S.c.length===CATS.length?[]:CATS.map(c=>c[0]);draw()};
+$('go').onclick=()=>{S.p=0;S.ph=0;begin()};
+$('pgo').onclick=begin;
+for(const v of['pass','rate','own','share','res']){const b=document.createElement('button');b.className='ghost home';b.textContent='← Hauptmenü';b.onclick=()=>{S.prev=S.v;go('start')};const p=v==='res'?$(v).querySelector('.head'):$(v);p.prepend(b)}
+$('resume').onclick=()=>{let v=S.prev;delete S.prev;if(v==='rate'&&!secs().length)v='own';go(v)};
+$('rs1').onclick=()=>{$('rs2').hidden=false;$('rs3').focus()};
+$('rs3').onclick=()=>{const{mode}=S;S={...fresh(),mode};try{localStorage.removeItem(KEY);localStorage.removeItem('wuensche-zu-zweit')}catch{}go('start');$('ok').textContent='Alle Eingaben wurden gelöscht.'};
+$('rs4').onclick=()=>{$('rs2').hidden=true;$('rs1').focus()};
+$('sv').onclick=()=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S));ok=localStorage.getItem(KEY)!==null}catch{ok=false}
+ $('ok').textContent=ok?`Gespeichert um ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.`:'Speichern ist in diesem Browser nicht möglich, z. B. im privaten Modus.'};
+$('rb').onclick=rate;
+$('jump').onchange=e=>{S.i=+e.target.value;go('rate')};
+document.querySelector('.fill').onclick=e=>{const f=e.target.dataset.f;if(f===undefined)return;for(const x of secs()[S.i][2])for(const s of'ge')S.r[S.p][x.id+s]??=+f;draw()};
+$('back').onclick=()=>{S.i--;go('rate')};
+$('next').onclick=()=>{if(S.i<secs().length-1){S.i++;go('rate')}else if(S.ph===2){if(S.mode){S.ph=0;S.re=1}go('res')}else go('own')};
+function add(){const t=$('oi').value.trim();if(!t)return;S.own.push({id:'o'+Date.now()+S.own.length,t,by:S.p});$('oi').value='';draw()}
+$('of').onsubmit=e=>{e.preventDefault();add()};
+$('ol').onclick=e=>{const d=e.target.dataset.d;if(d){S.own=S.own.filter(o=>o.id!==d);delete S.r[S.p][d+'g'];delete S.r[S.p][d+'e'];draw()}else rate(e)};
+$('oback').onclick=()=>{S.i=secs().length-1;go('rate')};
+$('odone').onclick=()=>{add();after()};
+$('new').onclick=()=>{$('sure').hidden=false;$('yes').focus()};
+$('yes').onclick=()=>{const{n,c,mode}=S;S={...fresh(),n,c,mode};go('start')};
+$('go').addEventListener('click',()=>delete S.prev,true);
+$('copy').onclick=async()=>{const{g,pc}=result();
+ const t=`${nm(0)} und ${nm(1)}: ${pc??'–'} % passt\n`+G.map(([k,h])=>g[k].length?`\n${h}\n`+g[k].map(x=>`- ${x.c}, ${x.t}: `+x.d.map(([p,a,b])=>`${nm(p)} gibt (${LV[a]}), ${nm(1-p)} bekommt (${LV[b]})`).join('; ')).join('\n')+'\n':'').join('');
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Kopiert'}catch{$('copy').textContent='Kopieren ging hier nicht'}};
+
+const boot=d=>{try{
+ const s=d?.ver===2?d:JSON.parse(localStorage.getItem(KEY));
+ if(s?.ver===2)S={...fresh(),...s};
+ else{const o=d?.n?d:JSON.parse(localStorage.getItem('wuensche-zu-zweit'));if(o?.n)S.n=o.n} /* Namen aus der ersten Version übernehmen */
+ }catch{}draw()},h=window.claude?.hot;
+h?.snapshot?.(()=>S);h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>
